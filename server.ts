@@ -6,7 +6,6 @@ const app = express();
 const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
 const rootDir = process.cwd();
 const distDir = path.join(rootDir, 'dist');
-const publicDir = path.join(rootDir, 'public');
 
 // CORS & Cross-Origin-Resource-Policy for iframe previews
 app.use((req, res, next) => {
@@ -20,16 +19,13 @@ app.use((req, res, next) => {
 if (fs.existsSync(distDir)) {
   app.use(express.static(distDir, { maxAge: '1h' }));
 }
-if (fs.existsSync(publicDir)) {
-  app.use(express.static(publicDir, { maxAge: '1h' }));
-}
 app.use(express.static(rootDir, { maxAge: '1h' }));
 
 // Explicit static routes for images and logo
-app.use('/images', express.static(path.join(rootDir, 'public/images')));
 app.use('/images', express.static(path.join(rootDir, 'images')));
-app.use('/logo', express.static(path.join(rootDir, 'public/logo')));
 app.use('/logo', express.static(path.join(rootDir, 'logo')));
+app.use('/css', express.static(path.join(rootDir, 'css')));
+app.use('/js', express.static(path.join(rootDir, 'js')));
 
 // HTML Page routing
 app.get('/', (req, res) => {
