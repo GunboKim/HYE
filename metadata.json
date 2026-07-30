@@ -1,0 +1,6 @@
+{
+  "name": "HANYANG ENTERPRISE Official Website",
+  "description": "HANYANG ENTERPRISE - Engineering Materials & Global Sourcing Official Website (Since 1983)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
